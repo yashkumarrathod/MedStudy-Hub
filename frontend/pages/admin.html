@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - MedStudy Hub</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body class="bg-light">
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="fa-solid fa-staff-snake text-primary me-2"></i>MedStudy Hub Admin
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav" id="nav-right">
+                    <!-- Populated by main.js -->
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container py-5">
+        <h2 class="fw-bold text-primary mb-4">Topic Management</h2>
+
+        <div class="row">
+            <div class="col-lg-4 mb-4">
+                <div class="card shadow-sm border-0 rounded-3">
+                    <div class="card-body p-4">
+                        <h5 class="fw-bold mb-3 border-bottom pb-2">Save Topic</h5>
+                        <form id="topic-form">
+                            <div class="mb-3">
+                                <label class="form-label">Title</label>
+                                <input type="text" id="topic-title" class="form-control" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Domain</label>
+                                <select id="topic-domain" class="form-select" required>
+                                    <option value="Anatomy">Anatomy</option>
+                                    <option value="Physiology">Physiology</option>
+                                    <option value="Pathology">Pathology</option>
+                                    <option value="Pharmacology">Pharmacology</option>
+                                    <option value="Microbiology">Microbiology</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Description</label>
+                                <textarea id="topic-desc" class="form-control" rows="3" required></textarea>
+                            </div>
+                            <div class="mb-4">
+                                <label class="form-label">Google Drive Link (URL or ID)</label>
+                                <input type="text" id="topic-link" class="form-control" required>
+                            </div>
+                            <button type="submit" id="form-submit-btn" class="btn btn-primary w-100">Add Topic</button>
+                            <button type="button" class="btn btn-outline-secondary w-100 mt-2"
+                                onclick="document.getElementById('topic-form').reset(); window.editingId = null; document.getElementById('form-submit-btn').innerText = 'Add Topic';">Cancel
+                                Edit</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-8">
+                <div class="card shadow-sm border-0 rounded-3">
+                    <div class="card-body p-4">
+                        <h5 class="fw-bold mb-3 border-bottom pb-2">Topics List</h5>
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Title</th>
+                                        <th>Domain</th>
+                                        <th>Link</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="topics-table-body">
+                                    <!-- Populated via admin.js -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/main.js"></script>
+    <script src="/js/admin.js"></script>
+</body>
+
+</html>
