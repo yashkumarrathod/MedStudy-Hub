@@ -1,5 +1,5 @@
 // Base URL for API
-const API_URL = 'http://localhost:5001/api';
+const API_URL = 'https://medstudy-backend-dw03.onrender.com/api';
 
 function getToken() {
     return localStorage.getItem('token');
